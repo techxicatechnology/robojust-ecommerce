@@ -13,14 +13,13 @@ const Wishlist = () => {
   const [animatingHearts, setAnimatingHearts] = useState({});
 
   const handleRemoveItem = (productId) => {
-    // Trigger animation before removal
     setAnimatingHearts(prev => ({ ...prev, [productId]: true }));
     
     setTimeout(() => {
       removeFromWishlist(productId);
       toast.success('Item removed from wishlist');
       setAnimatingHearts(prev => ({ ...prev, [productId]: false }));
-    }, 800); // Match this with your CSS animation duration
+    }, 800);
   };
 
   if (!user) {
@@ -97,7 +96,7 @@ const Wishlist = () => {
                         {item.name}
                       </Link>
                     </h4>
-                    <p className="wishlist-price">${item.price?.toFixed(2) || '0.00'}</p>
+                    <p className="wishlist-price">₹{(item.price * 75).toFixed(2)}</p>
                   </div>
                   <div className="wishlist-bottom">
                     <p className="wishlist-category">{item.category || 'General'}</p>

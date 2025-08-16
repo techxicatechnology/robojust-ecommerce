@@ -1,20 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { useCart } from "../../context/CartContext"; // ✅ correct path
-
-import { useWishlist } from '../../context/WishlistContext';
-
-import { useAuth } from '../../context/AuthContext';
-
 import { toast } from 'react-toastify';
 import { doc, getDoc } from 'firebase/firestore';
+
+import { useCart } from '../../context/CartContext';
+import { useWishlist } from '../../context/WishlistContext';
+import { useAuth } from '../../context/AuthContext';
 import { db } from '../../firebase';
+
 const ProductDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+
+  const { user } = useAuth();
   const { addToCart, cartItems } = useCart();
   const { addToWishlist, removeFromWishlist, wishlistItems } = useWishlist();
-  const { user } = useAuth();
 
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -32,9 +32,9 @@ const ProductDetails = () => {
         } else {
           toast.error('Product not found');
         }
-      } catch (err) {
-        console.error('Error fetching product:', err);
-        toast.error('Error loading product');
+      } catch (error) {
+        console.error('Error fetching product:', error);
+        toast.error('Failed to load product');
       } finally {
         setLoading(false);
       }
@@ -44,26 +44,17 @@ const ProductDetails = () => {
   }, [id]);
 
   const handleAddToCart = () => {
-    if (!user) {
-      toast.error('Please login to add items to cart');
-      return;
-    }
+    if (!user) return toast.error('Please login to add to cart');
 
     const alreadyInCart = cartItems.find((item) => item.id === id);
-    if (alreadyInCart) {
-      toast.info('Already in cart');
-      return;
-    }
+    if (alreadyInCart) return toast.info('Already in cart');
 
     addToCart({ ...product, id, quantity });
     toast.success('Added to cart!');
   };
 
   const handleBuyNow = () => {
-    if (!user) {
-      toast.error('Please login to proceed');
-      return;
-    }
+    if (!user) return toast.error('Please login to proceed');
 
     navigate('/checkout', {
       state: {
@@ -74,10 +65,7 @@ const ProductDetails = () => {
   };
 
   const toggleWishlist = () => {
-    if (!user) {
-      toast.error('Login to use wishlist');
-      return;
-    }
+    if (!user) return toast.error('Login to use wishlist');
 
     const isWished = wishlistItems.some((item) => item.id === id);
     if (isWished) {
@@ -103,24 +91,25 @@ const ProductDetails = () => {
             className="w-full h-96 object-contain bg-white rounded shadow"
           />
           <div className="flex gap-2 mt-4 overflow-x-auto">
-            {product.images?.map((img, i) => (
+            {product.images?.map((img, idx) => (
               <img
-                key={i}
+                key={idx}
                 src={img}
-                alt={`thumb-${i}`}
+                alt={`thumb-${idx}`}
                 className={`w-16 h-16 object-cover border rounded cursor-pointer ${
-                  i === selectedImage ? 'border-blue-500' : 'border-gray-300'
+                  selectedImage === idx ? 'border-blue-500' : 'border-gray-300'
                 }`}
-                onClick={() => setSelectedImage(i)}
+                onClick={() => setSelectedImage(idx)}
               />
             ))}
           </div>
         </div>
 
-        {/* Info Panel */}
+        {/* Product Info */}
         <div className="md:w-1/2 space-y-4">
           <h1 className="text-3xl font-bold">{product.name}</h1>
 
+          {/* Price Display */}
           <div className="flex gap-4 items-center">
             <span className="text-2xl font-bold text-blue-600">
               ₹{(product.discountPrice || product.price).toFixed(2)}
@@ -129,12 +118,16 @@ const ProductDetails = () => {
               <>
                 <span className="line-through text-gray-500">₹{product.price.toFixed(2)}</span>
                 <span className="text-sm bg-red-100 text-red-600 px-2 py-1 rounded">
-                  {Math.round(((product.price - product.discountPrice) / product.price) * 100)}% off
+                  {Math.round(
+                    ((product.price - product.discountPrice) / product.price) * 100
+                  )}
+                  % off
                 </span>
               </>
             )}
           </div>
 
+          {/* Description */}
           <p className="text-gray-700">{product.description}</p>
 
           {/* Quantity Selector */}
@@ -145,7 +138,7 @@ const ProductDetails = () => {
                 className="px-3 py-1 bg-gray-200"
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
               >
-                -
+                −
               </button>
               <span className="px-4">{quantity}</span>
               <button
@@ -186,9 +179,11 @@ const ProductDetails = () => {
           </div>
 
           {/* Stock Info */}
-          <p className="text-sm text-gray-500 mt-2">{product.stock} in stock</p>
+          <p className="text-sm text-gray-500 mt-2">
+            {product.stock || 0} in stock
+          </p>
 
-          {/* Details */}
+          {/* Additional Details */}
           {product.details && (
             <div className="mt-6">
               <h3 className="text-lg font-semibold mb-2">Product Details</h3>

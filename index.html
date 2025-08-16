@@ -1,12 +1,141 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <!-- ✅ Core Meta Tags -->
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>VoltX Technologies</title>
-  </head>
-  <body>
-    <div id="root"></div>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <meta name="date" content="2025-07-27" scheme="YYYY-MM-DD" />
+
+    <!-- ✅ SEO -->
+    <title>Robojust – India's Trusted Robotics & Electronics Store</title>
+    <meta name="description" content="India's largest online store for Arduino boards, robotics kits, sensors & DIY electronics components. Free shipping & COD available." />
+    <meta name="keywords" content="arduino india, robojust, Robo, Robo Just, Just, robotics kit, electronics components, DIY, STEM, raspberry pi, Robojust India, Buy Robo Online, Arduino, sensors, Raspberry Pi India" />
+    <meta name="author" content="Robojust Technologies Pvt. Ltd." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+
+    <!-- ✅ Social Media -->
+    <meta property="og:title" content="Robojust – Premium Robotics & Electronics Components" />
+    <meta property="og:description" content="India's #1 store for Arduino, Raspberry Pi, sensors & robotics kits. 10,000+ happy customers. Free shipping pan India." />
+    <meta property="og:image" content="https://www.robojust.com/assets/social-preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://www.robojust.com" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Robojust" />
+    <meta property="og:locale" content="en_IN" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@robojust" />
+    <meta name="twitter:creator" content="@robojust" />
+    <meta name="twitter:title" content="Robojust – Robotics & Electronics Store" />
+    <meta name="twitter:description" content="Your one-stop shop for all electronics and robotics components in India" />
+    <meta name="twitter:image" content="https://www.robojust.com/assets/social-twitter.jpg" />
+    <meta name="twitter:image:alt" content="Robojust Electronics Components" />
+
+    <!-- ✅ PWA Meta -->
+    <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials" />
+    <meta name="theme-color" content="#2563eb" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Robojust" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-180x180.png" />
+    <link rel="mask-icon" href="/icons/safari-pinned-tab.svg" color="#2563eb" />
+    <meta name="msapplication-TileColor" content="#2563eb" />
+
+    <!-- ✅ Icons & Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- ✅ Resource Hints -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://api.robojust.com" />
+    <link rel="canonical" href="https://www.robojust.com" />
+    <link rel="alternate" hreflang="en-IN" href="https://www.robojust.com" />
+
+    <!-- ✅ Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Robojust",
+      "url": "https://www.robojust.com",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www.robojust.com/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
+    <!-- ✅ Razorpay -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js" async></script>
+
+    <!-- ✅ Vite entry script (dynamically bundled) -->
     <script type="module" src="/src/main.jsx"></script>
+
+    <!-- ✅ Register Service Worker -->
+    <script type="module">
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js')
+          .then(() => console.log('[SW] Registered'))
+          .catch(err => console.warn('[SW] Failed', err));
+      }
+    </script>
+  </head>
+
+  <body>
+    <!-- ✅ Mount Point -->
+    <div id="root">
+      <div class="loading-overlay">
+        <div class="loading-spinner"></div>
+        <p>Loading Robojust...</p>
+      </div>
+    </div>
+
+    <!-- ✅ No JS fallback -->
+    <noscript>
+      <div style="padding:2rem;text-align:center;font-family:sans-serif">
+        <h1 style="color:#2563eb">JavaScript Required</h1>
+        <p>Robojust needs JavaScript to work. Please enable JavaScript in your browser settings.</p>
+      </div>
+    </noscript>
+
+    <!-- ✅ Legacy browser fallback -->
+    <script nomodule>
+      document.getElementById('root').innerHTML = `
+        <div style="padding:2rem;text-align:center;font-family:sans-serif">
+          <h1 style="color:#2563eb">Browser Not Supported</h1>
+          <p>Please use a modern browser like Chrome, Firefox, or Edge to access Robojust.</p>
+        </div>
+      `;
+    </script>
+
+    <!-- ✅ Loading Styles -->
+    <style>
+      .loading-overlay {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        background: white;
+      }
+      .loading-spinner {
+        border: 4px solid rgba(0, 0, 0, 0.1);
+        border-top: 4px solid #2563eb;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+        margin-bottom: 1rem;
+      }
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+    </style>
   </body>
 </html>
